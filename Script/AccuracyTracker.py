@@ -1,3 +1,23 @@
+#this is a normalize label
+def normalize_label(label):
+    """Convert SST-2 integers and DistilBERT string labels into one shared format."""
+    if isinstance(label, str):
+        label = label.strip().upper() #strips unneeded spaces and converts to uppercase
+
+#mapping is a python dictionary. It serves as essentially
+#  a lookup table. Each key on the left side of a : is a possible raw format from SST-2 or distilbert
+    mapping = {
+        1: "positive",
+        "1": "positive",
+        "POSITIVE": "positive",
+        "LABEL_1": "positive",
+        0: "negative",
+        "0": "negative",
+        "NEGATIVE": "negative",
+        "LABEL_0": "negative",
+    }
+    return mapping.get(label) #searches the dictionary for a key matching label and returns only its paired value.
+
 # This class is a accuracy tracker for our SST2 script. The purpose of this class is to house the logic for tracking distilbert's accuracy
 #
 #
@@ -14,12 +34,12 @@ class AccuracyTracker:
 # Note: in this context normalize means
 #  converting different representations of the same answer into one standard format before comparing them
 
-def record(self, pred_label, true_label):
-    self.total += 1 #counter is incremented
-    if normalize_label(pred_label) == normalize_label(true_label): #if the predicted label is equal to the true label, then uptick the number correct.
-        self.correct += 1
+    def record(self, pred_label, true_label):
+        self.total += 1 #counter is incremented
+        if normalize_label(pred_label) == normalize_label(true_label): #if the predicted label is equal to the true label, then uptick the number correct.
+            self.correct += 1
 
 
 #Accuracy returns a percentage of how many of the total count were correct
-def accuracy(self): 
-    return (self.correct / self.total) if self.total else 0.0
+    def accuracy(self): 
+        return (self.correct / self.total) if self.total else 0.0
