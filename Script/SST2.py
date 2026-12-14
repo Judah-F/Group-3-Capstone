@@ -22,18 +22,18 @@ On startup the SST-2 validation set (GLUE) is downloaded directly from Hugging F
 
 
 """
-
+import pyarrow.parquet as pq #Used with Accuracy_Tracker
 
 import os
 import shutil
 import time
 import urllib.request
-
-
 import torch
+
 from transformers import AutoModel
 from transformers import AutoTokenizer
 from transformers import pipeline
+from AccuracyTracker import AccuracyTracker
 
 
 BASE_MODEL = "distilbert-base-uncased"
