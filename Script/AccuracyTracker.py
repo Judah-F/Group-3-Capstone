@@ -6,6 +6,7 @@ def normalize_label(label):
 
 #mapping is a python dictionary. It serves as essentially
 #  a lookup table. Each key on the left side of a : is a possible raw format from SST-2 or distilbert
+
     mapping = {
         1: "positive",
         "1": "positive",
@@ -16,6 +17,9 @@ def normalize_label(label):
         "NEGATIVE": "negative",
         "LABEL_0": "negative",
     }
+    if label not in mapping:
+        raise ValueError(f"Unrecognized label: {label!r}")
+ 
     return mapping.get(label) #searches the dictionary for a key matching label and returns only its paired value.
 
 # This class is a accuracy tracker for our SST2 script. The purpose of this class is to house the logic for tracking distilbert's accuracy
@@ -35,8 +39,10 @@ class AccuracyTracker:
 #  converting different representations of the same answer into one standard format before comparing them
 
     def record(self, pred_label, true_label):
-        self.total += 1 #counter is incremented
-        if normalize_label(pred_label) == normalize_label(true_label): #if the predicted label is equal to the true label, then uptick the number correct.
+        pred = normalize_label(pred_label)
+        true = normalize_label(true_label)
+        self.total += 1  # only increments if both labels are valid
+        if pred == true:
             self.correct += 1
 
 
